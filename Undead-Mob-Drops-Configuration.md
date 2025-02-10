@@ -1,0 +1,98 @@
+This configuration enables undead mobs to drop loot based off how hard it is to kill them.
+
+If there are any questions, feel free to create an issue.
+
+## Power
+
+An estimation of how strong an undead mob is. It is calculated using this formula:
+
+`(attack damage + 3) * (hp + armor point^2) * sqrt(movement speed on land + movement efficiency) / 120`
+
+For 1.3.2+, the normal power of a zombie is 1,0
+
+For 1.3.1 and below, the normal power of a zombie is 0,75
+
+## Configuration
+
+### Item
+
+The item that you want to drop. It supports nbt as well. 
+
+Examples:
+* `item:{minecraft:air}` this is the default.
+* `item:{minecraft:green_wool}`
+* `item:{netherite_sword[enchantments={levels:{'sweeping_edge':3,'sharpness':5,'fire_aspect':2,'looting':2,'unbreaking':3,'mending':1}}]}`
+
+### Quota
+
+Defined as `chance * 1/power`, it is used in calculating amount of items to be dropped.
+
+On calculating, this value is multiplied by the mob's power. 
+
+Then it will be compared against a random decimal [the decimal is within 0.0 to 1.0 inclusive.].
+If this value is higher than the decimal, it will increase the drop amount by 1.
+
+Then the value will be reduced by that random decimal, followed up by the reducer.
+
+This process repeats until this value is less than the random decimal.
+
+Examples:
+* `quota:{0.0}` this is the default.
+* `quota:{0.1}`
+* `quota:{1.2}`
+
+### Reducer
+
+It reduces quota additionally. Can be used to limit drop amounts. 
+
+Examples:
+* `reducer:{1.0}` this is the default.
+* `reducer:{99999.34}` setting the number to very high values effectively limits the amount of drops to 1.
+
+### Minimum Power
+
+How much power an undead mob needs to be to be able to drop this.
+
+Examples:
+* `minimumPower:{0.0}` this is default.
+* `minimumPower:{3.2}` 
+
+## Examples
+
+Make sure to put the text in undead_armies/loot
+
+==== example one ====
+```
+{
+    item:{minecraft:green_wool}
+    quota:{1.0}
+}
+```
+==== example one ====
+
+==== example two ====
+```
+{
+    item:{minecraft:green_wool}
+    quota:{0.5}
+}
+{
+    item:{minecraft:red_wool}
+    quota:{0.5}
+}
+```
+==== example two ====
+
+==== example three ====
+```
+{
+    item:{netherite_sword[enchantments={levels:{'sweeping_edge':3,'sharpness':5,'fire_aspect':2,'looting':2,'unbreaking':3,'mending':1}}]}
+    quota:{1.0}
+    reducer:{100000.0}
+    minimumPower:{2.0}
+}
+```
+This example effectively limits the amount of drops to 1.
+
+==== example three ====
+
