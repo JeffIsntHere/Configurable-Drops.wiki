@@ -1,16 +1,16 @@
-This configuration enables undead mobs to drop loot based off how hard it is to kill them.
+This configuration enables monsters to drop loot based off how hard it is to kill them.
 
 If there are any questions, feel free to create an issue.
 
 ## Power
 
-An estimation of how strong an undead mob is. It is calculated using this formula:
+An estimation of how strong a monster is. It is calculated using this formula:
 
-`(attack damage + 3) * (hp + armor point^2) * sqrt(movement speed on land + movement efficiency) / 120`
+`(1 + armor toughness) * maxHealth * attackDamage * attackSpeed * movementSpeed / 3 / 20 / 0.23000000417232513`
 
-For 1.3.2+, the normal power of a zombie is 1,0
+If the monster does not have armor toughness, armor toughness will be considered as 0.
 
-For 1.3.1 and below, the normal power of a zombie is 0,75
+If the monster does not have attack speed, attack speed will be considered as 1.
 
 ## Configuration
 
