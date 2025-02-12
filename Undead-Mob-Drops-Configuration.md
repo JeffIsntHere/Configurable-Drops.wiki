@@ -136,3 +136,28 @@ This example excludes husks and zombies from dropping green wool.
 This example only allows husks and zombies to drop green wool.
 
 ==== example five ====
+
+## Note
+### The ordering does not matter.
+These two examples below will be treated the same.
+```
+{
+    item:{minecraft:green_wool}
+    quota:{1.0}
+}
+```
+```
+{
+    quota:{1.0}
+    item:{minecraft:green_wool}
+}
+```
+### Aliases support
+All configs can be shortened to the first letter
+* ```i``` is an alias for item
+* ```q``` is an alias for quota
+* ```r``` is an alias for reducer
+* ```m``` is an alias for minimumPower
+* ```a``` is an alias for adder
+* ```l``` is an alias for list
+This also makes processing faster
