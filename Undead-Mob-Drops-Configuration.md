@@ -161,3 +161,11 @@ All configs can be shortened to the first letter
 * ```a``` is an alias for adder
 * ```l``` is an alias for list
 This also makes processing faster
+
+Alias example:
+```
+{
+    q:{1.0}
+    i:{minecraft:green_wool}
+}
+```
