@@ -27,7 +27,7 @@ Examples:
 
 Defined as `chance * 1/power`, it is used in calculating amount of items to be dropped.
 
-On calculating, this value is multiplied by the mob's power. 
+On calculating, this value is multiplied by the mob's power + Adder [read below on Adder]. 
 
 Then it will be compared against a random decimal [the decimal is within 0.0 to 1.0 inclusive.].
 If this value is higher than the decimal, it will increase the drop amount by 1.
@@ -51,15 +51,23 @@ Examples:
 
 ### Minimum Power
 
-How much power an undead mob needs to be to be able to drop this.
+How much power a monster needs to be to be able to drop this.
 
 Examples:
 * `minimumPower:{0.0}` this is default.
 * `minimumPower:{3.2}` 
 
+### Adder
+
+How much quota should be added by. Can be used to set minimum amount of items to be dropped.
+
+Examples:
+* `adder:{0.0}` this is the default.
+* `adder:{1.0}` 
+
 ## Examples
 
-Make sure to put the text in undead_armies/loot
+Make sure to put the text in configurable_drops/loot
 
 ==== example one ====
 ```
