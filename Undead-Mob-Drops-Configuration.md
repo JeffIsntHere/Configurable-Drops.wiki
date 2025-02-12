@@ -65,6 +65,15 @@ Examples:
 * `adder:{0.0}` this is the default.
 * `adder:{1.0}` 
 
+### List
+
+Used to include or exclude entities from this loot drop.
+
+Examples:
+* `list:{ALL}` this is the default.
+* `list:{{ALL}{minecraft:husk}}` this excludes husk from dropping this loot
+* `list:{minecraft:husk}` this only allows husks to drop this loot.
+
 ## Examples
 
 Make sure to put the text in configurable_drops/loot
@@ -104,3 +113,26 @@ This example effectively limits the amount of drops to 1.
 
 ==== example three ====
 
+==== example four ====
+```
+{
+    item:{minecraft:green_wool}
+    quota:{1.0}
+    list:{{ALL}{minecraft:husk}{minecraft:zombie}}
+}
+```
+This example excludes husks and zombies from dropping green wool.
+
+==== example four ====
+
+==== example five ====
+```
+{
+    item:{minecraft:green_wool}
+    quota:{1.0}
+    list:{{minecraft:husk}{minecraft:zombie}}
+}
+```
+This example only allows husks and zombies to drop green wool.
+
+==== example five ====
