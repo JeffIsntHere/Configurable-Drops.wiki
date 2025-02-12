@@ -138,7 +138,7 @@ This example only allows husks and zombies to drop green wool.
 ==== example five ====
 
 ## Note
-### All examples are in minecraft version 1.21 [1.20 examples and 1.21 examples are different]
+### All examples are in minecraft version 1.21 [1.20 and 1.21 have different nbts.]
 ### The ordering does not matter.
 These two examples below will be treated the same.
 ```
